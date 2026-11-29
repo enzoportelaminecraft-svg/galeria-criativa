@@ -1,0 +1,651 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeria Criativa</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101014;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #19151f;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #39244d;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #b66aff;
+}
+
+button, .btn {
+  background: #9333ea;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+button:hover, .btn:hover {
+  background: #a855f7;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #21112e, #101014);
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #b66aff;
+}
+
+.hero p {
+  color: #c4b5d0;
+  line-height: 1.6;
+}
+
+.container {
+  padding: 35px 6%;
+}
+
+.tools {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+input, select {
+  background: #211d28;
+  color: white;
+  border: 1px solid #49345c;
+  padding: 13px;
+  border-radius: 8px;
+  outline: none;
+  min-width: 0;
+}
+
+input:focus {
+  border-color: #b66aff;
+}
+
+#search {
+  flex: 1;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #1c1922;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid #33283e;
+}
+
+.card img, .card video {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: #080808;
+}
+
+.card-info {
+  padding: 15px;
+}
+
+.card-info h3 {
+  margin-bottom: 7px;
+}
+
+.card-info p {
+  color: #bbaec8;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-actions button {
+  font-size: 12px;
+  padding: 10px;
+}
+
+.panel {
+  background: #1b1721;
+  border: 1px solid #49345c;
+  border-radius: 15px;
+  padding: 25px;
+  margin-top: 35px;
+}
+
+.panel h2 {
+  color: #c084fc;
+  margin-bottom: 20px;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.form input, .form button {
+  width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.status {
+  margin-top: 12px;
+  color: #c084fc;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #a99bb5;
+  border-top: 1px solid #33283e;
+  margin-top: 45px;
+}
+
+@media(max-width:600px) {
+  .hero h1 { font-size: 31px; }
+  header { padding: 18px; }
+  .container { padding: 25px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">📸 GALERIA CRIATIVA</div>
+  <button id="loginBtn">Entrar como fotógrafo</button>
+  <button id="logoutBtn" class="hidden">Sair</button>
+</header>
+
+<section class="hero">
+  <h1>Suas lembranças, <span>nossa galeria.</span></h1>
+  <p>Explore fotografias, vídeos e momentos especiais.</p>
+  <p>Fotografia é guardar aquilo que o tempo não pode apagar.</p>
+</section>
+
+<main class="container">
+
+  <h2>📷 Nossa galeria</h2>
+  <p style="color:#aaa;margin-top:8px">
+    Confira os registros publicados pelos nossos fotógrafos.
+  </p>
+
+  <div class="tools">
+    <input id="search" placeholder="Pesquisar por foto ou fotógrafo...">
+  </div>
+
+  <div id="gallery" class="gallery">
+    <p>Carregando galeria...</p>
+  </div>
+
+  <section id="uploadPanel" class="panel hidden">
+    <h2>📤 Painel do fotógrafo</h2>
+    <p style="color:#aaa;margin-bottom:18px">
+      Publique suas fotografias e vídeos.
+    </p>
+
+    <form id="uploadForm" class="form">
+      <input id="photographer" placeholder="Nome do fotógrafo" required>
+      <input id="title" placeholder="Título da publicação" required>
+      <input id="description" placeholder="Descrição da foto ou vídeo">
+      <input id="mediaFile" type="file"
+        accept="image/*,video/*" required>
+      <button type="submit">Publicar na galeria</button>
+    </form>
+
+    <p id="uploadStatus" class="status"></p>
+  </section>
+
+  <section class="panel">
+    <h2>📧 Receba sua fotografia</h2>
+    <p style="color:#aaa;margin-bottom:15px">
+      Informe seu Gmail e solicite o envio de uma fotografia.
+    </p>
+
+    <form id="emailForm" class="form">
+      <input id="email" type="email"
+        placeholder="Digite seu Gmail" required>
+      <input id="photoId" type="hidden">
+      <button type="submit">Solicitar foto por e-mail</button>
+    </form>
+
+    <p id="emailStatus" class="status"></p>
+  </section>
+
+</main>
+
+<footer>
+  <h3 style="color:#b66aff">GALERIA CRIATIVA</h3>
+  <p>Todos os momentos merecem ser lembrados.</p>
+  <p>© 2026 Galeria Criativa</p>
+</footer>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  doc,
+  getDoc,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
+
+// 1. COLOQUE A CONFIGURAÇÃO DO SEU FIREBASE AQUI
+
+const firebaseConfig = {
+  apiKey: "SUA_API_KEY",
+  authDomain: "SEU_PROJETO.firebaseapp.com",
+  projectId: "SEU_PROJECT_ID",
+  storageBucket: "SEU_BUCKET",
+  messagingSenderId: "SEU_MESSAGING_SENDER_ID",
+  appId: "SEU_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+const provider = new GoogleAuthProvider();
+
+const gallery = document.getElementById("gallery");
+const uploadPanel = document.getElementById("uploadPanel");
+
+let currentUser = null;
+let allPhotos = [];
+
+// 2. ENTRAR COM GOOGLE
+
+document.getElementById("loginBtn").onclick = async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    alert("Não foi possível entrar: " + error.message);
+  }
+};
+
+document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+// 3. VERIFICAR SE O GMAIL ESTÁ AUTORIZADO
+
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+
+  document.getElementById("loginBtn").classList.toggle("hidden", !!user);
+  document.getElementById("logoutBtn").classList.toggle("hidden", !user);
+
+  uploadPanel.classList.add("hidden");
+
+  if (user) {
+    try {
+      const permission = await getDoc(
+        doc(db, "authorizedUsers", user.uid)
+      );
+
+      if (permission.exists() &&
+          ["admin", "photographer"].includes(permission.data().role)) {
+        uploadPanel.classList.remove("hidden");
+      } else {
+        alert("Seu Gmail ainda não tem autorização para publicar.");
+      }
+    } catch (error) {
+      alert("Não foi possível verificar sua autorização.");
+    }
+  }
+
+  loadGallery();
+});
+
+// 4. CARREGAR AS FOTOS E VÍDEOS
+
+async function loadGallery() {
+  gallery.innerHTML = "<p>Carregando...</p>";
+
+  try {
+    const result = await getDocs(
+      query(collection(db, "photos"), orderBy("createdAt", "desc"))
+    );
+
+    allPhotos = result.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    renderGallery(allPhotos);
+
+  } catch (error) {
+    gallery.innerHTML =
+      "<p>Não foi possível carregar a galeria.</p>";
+  }
+}
+
+// 5. MOSTRAR AS PUBLICAÇÕES
+
+function renderGallery(items) {
+  gallery.innerHTML = "";
+
+  if (!items.length) {
+    gallery.innerHTML = "<p>Nenhuma publicação encontrada.</p>";
+    return;
+  }
+
+  items.forEach(photo => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const media = document.createElement(
+      photo.type === "video" ? "video" : "img"
+    );
+
+    media.src = photo.url;
+
+    if (photo.type === "video") {
+      media.controls = true;
+      media.preload = "metadata";
+    } else {
+      media.alt = photo.title || "Fotografia";
+      media.loading = "lazy";
+    }
+
+    const info = document.createElement("div");
+    info.className = "card-info";
+
+    const title = document.createElement("h3");
+    title.textContent = photo.title || "Sem título";
+
+    const author = document.createElement("p");
+    author.textContent = "📸 Fotógrafo: " + photo.photographer;
+
+    const description = document.createElement("p");
+    description.textContent = photo.description || "";
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    if (photo.type === "image") {
+      const download = document.createElement("a");
+      download.className = "btn";
+      download.textContent = "⬇ Baixar foto";
+      download.href = photo.url;
+      download.target = "_blank";
+      download.rel = "noopener noreferrer";
+      actions.appendChild(download);
+    }
+
+    const emailButton = document.createElement("button");
+    emailButton.textContent = "📧 Receber no Gmail";
+    emailButton.onclick = () => {
+      document.getElementById("photoId").value = photo.id;
+      document.getElementById("email").focus();
+      document.getElementById("emailStatus").textContent =
+        "Foto selecionada: " + photo.title;
+      document.getElementById("emailForm").scrollIntoView({
+        behavior: "smooth"
+      });
+    };
+
+    actions.appendChild(emailButton);
+
+    info.append(title, author, description, actions);
+    card.append(media, info);
+    gallery.appendChild(card);
+  });
+}
+
+// 6. PESQUISAR FOTÓGRAFOS E PUBLICAÇÕES
+
+document.getElementById("search").addEventListener("input", (event) => {
+  const term = event.target.value.toLowerCase();
+
+  renderGallery(allPhotos.filter(photo =>
+    (photo.title || "").toLowerCase().includes(term) ||
+    (photo.photographer || "").toLowerCase().includes(term) ||
+    (photo.description || "").toLowerCase().includes(term)
+  ));
+});
+
+// 7. PUBLICAR FOTOS E VÍDEOS
+
+document.getElementById("uploadForm").onsubmit = async (event) => {
+  event.preventDefault();
+
+  const status = document.getElementById("uploadStatus");
+  const file = document.getElementById("mediaFile").files[0];
+
+  if (!currentUser || !file) return;
+
+  status.textContent = "Enviando publicação...";
+
+  try {
+    const permission = await getDoc(
+      doc(db, "authorizedUsers", currentUser.uid)
+    );
+
+    if (!permission.exists() ||
+        !["admin", "photographer"].includes(permission.data().role)) {
+      throw new Error("Usuário sem autorização.");
+    }
+
+    if (!file.type.startsWith("image/") &&
+        !file.type.startsWith("video/")) {
+      throw new Error("Selecione uma imagem ou vídeo válido.");
+    }
+
+    if (file.size > 100 * 1024 * 1024) {
+      throw new Error("O arquivo deve ter no máximo 100 MB.");
+    }
+
+    const filePath =
+      "gallery/" + currentUser.uid + "/" + Date.now() + "_" +
+      file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+    const fileRef = ref(storage, filePath);
+
+    await uploadBytes(fileRef, file);
+    const url = await getDownloadURL(fileRef);
+
+    await addDoc(collection(db, "photos"), {
+      title: document.getElementById("title").value,
+      photographer: document.getElementById("photographer").value,
+      description: document.getElementById("description").value,
+      url: url,
+      storagePath: filePath,
+      type: file.type.startsWith("video/") ? "video" : "image",
+      ownerUid: currentUser.uid,
+      createdAt: serverTimestamp()
+    });
+
+    status.textContent = "Publicação realizada com sucesso!";
+    document.getElementById("uploadForm").reset();
+
+    await loadGallery();
+
+  } catch (error) {
+    status.textContent = "Erro: " + error.message;
+  }
+};
+
+// 8. SOLICITAR ENVIO POR GMAIL
+
+document.getElementById("emailForm").onsubmit = async (event) => {
+  event.preventDefault();
+
+  const status = document.getElementById("emailStatus");
+  const email = document.getElementById("email").value;
+  const photoId = document.getElementById("photoId").value;
+
+  if (!photoId) {
+    status.textContent = "Selecione uma fotografia primeiro.";
+    return;
+  }
+
+  try {
+    const selectedPhoto = await getDoc(doc(db, "photos", photoId));
+
+    if (!selectedPhoto.exists()) {
+      throw new Error("Fotografia não encontrada.");
+    }
+
+    await addDoc(collection(db, "downloadRequests"), {
+      email: email,
+      photoId: photoId,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    status.textContent =
+      "Solicitação registrada! O envio por e-mail depende da configuração do serviço de e-mail.";
+
+    document.getElementById("emailForm").reset();
+
+  } catch (error) {
+    status.textContent = "Erro ao solicitar: " + error.message;
+  }
+};
+
+</script>
+
+</body>
+</html>
+
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function admin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/authorizedUsers/$(request.auth.uid)).data.role == "admin";
+    }
+
+    function photographer() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/authorizedUsers/$(request.auth.uid)).data.role in ["admin", "photographer"];
+    }
+
+    match /photos/{photoId} {
+      allow read: if true;
+      allow create: if photographer()
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if admin() ||
+        (photographer() &&
+         resource.data.ownerUid == request.auth.uid &&
+         request.resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /authorizedUsers/{uid} {
+      allow read: if signedIn() &&
+        (request.auth.uid == uid || admin());
+      allow write: if admin();
+    }
+
+    match /downloadRequests/{requestId} {
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          "email", "photoId", "status", "createdAt"
+        ]) &&
+        request.resource.data.email is string &&
+        request.resource.data.email.size() <= 254 &&
+        request.resource.data.photoId is string &&
+        request.resource.data.status == "pending";
+      allow read, update, delete: if admin();
+    }
+  }
+}
+
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function photographer() {
+      return request.auth != null &&
+        firestore.get(
+          /databases/(default)/documents/authorizedUsers/$(request.auth.uid)
+        ).data.role in ["admin", "photographer"];
+    }
+
+    match /gallery/{userId}/{fileName} {
+      allow read: if true;
+
+      allow write: if photographer()
+        && request.auth.uid == userId
+        && request.resource.size < 100 * 1024 * 1024
+        && (
+          request.resource.contentType.matches('image/.*') ||
+          request.resource.contentType.matches('video/.*')
+        );
+    }
+  }
+}
